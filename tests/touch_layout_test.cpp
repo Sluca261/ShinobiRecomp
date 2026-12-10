@@ -37,7 +37,18 @@ const TouchButton kCastlevania[] = {
 int main() {
     const bool wonder = std::strcmp(TOUCH_TEST_GAME, "wonder") == 0;
     size_t n = 0;
-    touch_buttons(n);
+    const TouchButton* defaults = touch_buttons(n);
+    if (std::strcmp(TOUCH_TEST_GAME, "shinobi") == 0) {
+        EXPECT(n == 10);
+        bool has_zl = false, has_zr = false;
+        for (size_t i = 0; i < n; i++) {
+            has_zl |= defaults[i].button == kZL && defaults[i].label == kLabZL;
+            has_zr |= defaults[i].button == kZR && defaults[i].label == kLabZR;
+        }
+        EXPECT(has_zl && has_zr);
+        EXPECT(touch_hit(0.955f, 0.35f, 2340.f / 1080.f) == kZL);
+        EXPECT(touch_hit(0.955f, 0.25f, 2340.f / 1080.f) == kZR);
+    }
     // Before the launcher sends a layout: Wonder's fixed one dashes at full tilt, every other game has nothing.
     EXPECT(touch_stick_full_tilt() == (wonder ? kY : 0));
 
