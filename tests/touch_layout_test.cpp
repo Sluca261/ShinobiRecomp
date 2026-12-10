@@ -42,6 +42,11 @@ int main() {
     EXPECT(persisted_count == 2);
     EXPECT(persisted[0].button == kZL && persisted[0].label == kLabZL);
     EXPECT(persisted[1].button == kZR && persisted[1].label == kLabZR);
+    EXPECT(touch_parse_layout("0.955,0.35,0.05,256,0,87,0.12;0.955,0.25,0.05,512,0,103,0.30",
+                              persisted, 4, persisted_count));
+    EXPECT(std::fabs(persisted[0].alpha - 0.12f) < 0.001f);
+    EXPECT(std::fabs(persisted[1].alpha - 0.30f) < 0.001f);
+    EXPECT(!touch_parse_layout("0.5,0.5,0.05,256,0,87,0.50", persisted, 4, persisted_count));
     EXPECT(!touch_parse_layout("0.5,0.5,0.05,256,0,87;0.6,0.5,0.05,256,0,87",
                                persisted, 4, persisted_count));
     EXPECT(!touch_parse_layout("0.5,0.5,0.01,256,0,87", persisted, 4, persisted_count));
