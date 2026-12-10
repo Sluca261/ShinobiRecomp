@@ -90,6 +90,7 @@ public class LauncherActivity extends Activity {
         spec.menuRight = true;
         spec.item("play", "play", getString(R.string.menu_play), "")
                 .item("options", "sliders-horizontal", getString(R.string.menu_options), "")
+                .item("controls", "gamepad-2", getString(R.string.menu_touch_controls), "A/B/X/Y · L/R · ZL/ZR")
                 .item("files", "folder-open", getString(R.string.menu_files), "NSP + keys")
                 .item("quit", "log-out", getString(R.string.menu_quit), "");
         screen = new HomeScreen(ui, stage, spec, new HomeScreen.Listener() {
@@ -172,7 +173,7 @@ public class LauncherActivity extends Activity {
 
     // ---- Menu ----
 
-    private static final String[] ITEMS = {"play", "options", "files", "quit"};
+    private static final String[] ITEMS = {"play", "options", "controls", "files", "quit"};
 
     private void activate(int item) {
         switch (ITEMS[item]) {
@@ -183,6 +184,10 @@ public class LauncherActivity extends Activity {
             case "options":
                 if (options.isOpen()) options.dismiss();
                 else options.show();
+                break;
+            case "controls":
+                if (config.hasFolder()) TouchLayoutEditor.show(this, config);
+                else say(getString(R.string.card_missing));
                 break;
             case "files": filesMenu(); break;
             case "quit": finishAffinity(); break;
