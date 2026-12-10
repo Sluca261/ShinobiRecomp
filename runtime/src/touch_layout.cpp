@@ -59,7 +59,8 @@ bool parse_number(const char*& p, char delimiter, float& value) {
 
 bool parse_integer(const char*& p, char delimiter, uint64_t& value) {
     char* end = nullptr;
-    value = std::strtoull(p, &end, 0);
+    const int base = (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) ? 16 : 10;
+    value = std::strtoull(p, &end, base);
     if (end == p) return false;
     p = end;
     if (*p != delimiter) return false;
@@ -92,7 +93,7 @@ bool touch_parse_layout(const char* text, TouchButton* out, size_t capacity, siz
         if (!parse_number(p, ',', b.x) || !parse_number(p, ',', b.y) || !parse_number(p, ',', b.r) ||
             !parse_integer(p, ',', button) || !parse_integer(p, ',', word)) return false;
         char* end = nullptr;
-        label = std::strtoull(p, &end, 0);
+        label = std::strtoull(p, &end, (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) ? 16 : 10);
         if (end == p || word > 255 || label > 255 || button == 0) return false;
         p = end;
         b.alpha = 0.20f;  // default for older six-field values
