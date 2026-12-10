@@ -151,6 +151,17 @@ final class ConfigStore implements ValueStore {
         write(keep);
     }
 
+    String rawValue(String key) { return raw(key); }
+
+    /** Replace one non-NX config key while preserving every unrelated line. */
+    void setRaw(String key, String value) {
+        if (key == null || !key.matches("[a-zA-Z0-9_]+") || file() == null) return;
+        List<String> keep = new ArrayList<>();
+        for (String line : lines()) if (!line.trim().startsWith(key + "=")) keep.add(line);
+        if (value != null && !value.isEmpty()) keep.add(key + "=" + value);
+        write(keep);
+    }
+
     @Override
     public boolean resetTab(String tabKey) { return false; }
 }

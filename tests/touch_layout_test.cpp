@@ -35,9 +35,49 @@ const TouchButton kCastlevania[] = {
 }  // namespace
 
 int main() {
+    TouchButton persisted[4]{};
+    size_t persisted_count = 0;
+    EXPECT(touch_parse_layout("0.955,0.35,0.05,256,0,87;0.955,0.25,0.05,512,0,103",
+                              persisted, 4, persisted_count));
+    EXPECT(persisted_count == 2);
+    EXPECT(persisted[0].button == kZL && persisted[0].label == kLabZL);
+    EXPECT(persisted[1].button == kZR && persisted[1].label == kLabZR);
+    EXPECT(touch_parse_layout("0.955,0.35,0.05,256,0,87,0.12;0.955,0.25,0.05,512,0,103,0.30",
+                              persisted, 4, persisted_count));
+    EXPECT(std::fabs(persisted[0].alpha - 0.12f) < 0.001f);
+    EXPECT(std::fabs(persisted[1].alpha - 0.30f) < 0.001f);
+    EXPECT(!touch_parse_layout("0.5,0.5,0.05,256,0,87,0.50", persisted, 4, persisted_count));
+    EXPECT(!touch_parse_layout("0.5,0.5,0.05,256,0,87;0.6,0.5,0.05,256,0,87",
+                               persisted, 4, persisted_count));
+    EXPECT(!touch_parse_layout("0.5,0.5,0.01,256,0,87", persisted, 4, persisted_count));
+    TouchButton full_layout[10]{};
+    size_t full_count = 0;
+    EXPECT(touch_parse_layout(
+        "0.905,0.74,0.105,8,1,4,0.20;0.775,0.86,0.09,2,3,2,0.20;"
+        "0.775,0.60,0.08,1,4,1,0.20;0.905,0.47,0.075,4,2,3,0.20;"
+        "0.955,0.35,0.05,256,0,87,0.20;0.955,0.25,0.05,512,0,103,0.20;"
+        "0.955,0.07,0.045,128,5,6,0.20;0.045,0.07,0.045,64,0,5,0.20;"
+        "0.545,0.07,0.04,1024,0,8,0.20;0.455,0.07,0.04,2048,0,9,0.20",
+        full_layout, 10, full_count));
+    EXPECT(full_count == 10);
+    EXPECT(full_layout[0].button == kY && full_layout[0].label == kLabY);
+    EXPECT(full_layout[4].button == kZL && full_layout[4].label == kLabZL);
+    EXPECT(full_layout[5].button == kZR && full_layout[5].label == kLabZR);
+    EXPECT(full_layout[9].button == kMinus && full_layout[9].label == kLabMinus);
     const bool wonder = std::strcmp(TOUCH_TEST_GAME, "wonder") == 0;
     size_t n = 0;
-    touch_buttons(n);
+    const TouchButton* defaults = touch_buttons(n);
+    if (std::strcmp(TOUCH_TEST_GAME, "shinobi") == 0) {
+        EXPECT(n == 10);
+        bool has_zl = false, has_zr = false;
+        for (size_t i = 0; i < n; i++) {
+            has_zl |= defaults[i].button == kZL && defaults[i].label == kLabZL;
+            has_zr |= defaults[i].button == kZR && defaults[i].label == kLabZR;
+        }
+        EXPECT(has_zl && has_zr);
+        EXPECT(touch_hit(0.955f, 0.35f, 2340.f / 1080.f) == kZL);
+        EXPECT(touch_hit(0.955f, 0.25f, 2340.f / 1080.f) == kZR);
+    }
     // Before the launcher sends a layout: Wonder's fixed one dashes at full tilt, every other game has nothing.
     EXPECT(touch_stick_full_tilt() == (wonder ? kY : 0));
 
@@ -52,6 +92,8 @@ int main() {
     EXPECT(touch_hit(0.787f, 0.68f, aspect) == kY);
     EXPECT(touch_hit(0.953f, 0.68f, aspect) == kA);
     EXPECT(touch_hit(0.87f, 0.86f, aspect) == kB);
+    EXPECT(touch_hit(0.835f, 0.3f, aspect) == kZL);  // ZL is a separate input from ZR.
+    EXPECT(kLabZL == 7 + 16 * 5 && kLabZR == 7 + 16 * 6);
     // The stick's region (centre 0.15, 0.72, the thumb's travel all round) hits no button.
     for (float a = 0; a < 6.3f; a += 0.1f)
         for (float r = 0; r <= 0.2f; r += 0.02f) {

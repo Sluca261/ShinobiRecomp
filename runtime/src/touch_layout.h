@@ -12,10 +12,11 @@ struct TouchButton {
     float x, y, r;  // centre across the landscape screen (0..1), radius as a fraction of its height
     uint64_t button;
     uint8_t word = 0;   // what the button does (shinobi: 1 weak, 2 strong, 3 jump, 4 kunai, 5 roll), 0 none; not drawn
-    uint8_t label = 0;  // what the button shows: up to two characters, c1 + 16 * c2 (1 A, 2 B, 3 X, 4 Y, 5 L, 6 R, 7 Z, 8 +, 9 -)
+    uint8_t label = 0;  // what the button shows: up to two characters, c1 + 16 * c2
+    float alpha = 0.20f;  // idle overlay opacity (0.05..0.34); pressed buttons are brightened
 };
-constexpr uint8_t kLabA = 1, kLabB = 2, kLabX = 3, kLabY = 4, kLabL = 5, kLabR = 6, kLabZR = 7 + 16 * 6, kLabPlus = 8,
-                  kLabMinus = 9;
+constexpr uint8_t kLabA = 1, kLabB = 2, kLabX = 3, kLabY = 4, kLabL = 5, kLabR = 6, kLabZR = 7 + 16 * 6,
+                  kLabZL = 7 + 16 * 5, kLabPlus = 8, kLabMinus = 9;
 // The game's layout (count 0: the game handles touch its own way).
 const TouchButton* touch_buttons(size_t& count);
 // The button under (x, y) (0..1 across the screen; aspect = width / height), or 0.
@@ -29,6 +30,8 @@ uint64_t touch_stick_full_tilt();
 // sizes) replaces the game's fixed one. kTouchMenu: the launcher's menu button, reported to Java, never to the game.
 constexpr uint64_t kTouchMenu = 1ull << 24;
 void touch_set_layout(const TouchButton* buttons, size_t count);
+// Parse a persisted layout: x,y,r,button,word,label,alpha;... (button accepts decimal or 0x hex).
+bool touch_parse_layout(const char* text, TouchButton* out, size_t capacity, size_t& count);
 // The Java overlay draws the controls (nativeSetJavaControls): the present pass then draws none.
 void touch_set_java_draws(bool on);
 bool touch_java_draws();
