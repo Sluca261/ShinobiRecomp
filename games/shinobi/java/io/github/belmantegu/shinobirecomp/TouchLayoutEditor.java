@@ -87,6 +87,10 @@ final class TouchLayoutEditor {
                 .create();
         dialog.setOnShowListener(d -> {
             dialog.getWindow().setLayout(-1, -1);
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
+                editor.reset();
+                sync.run();
+            });
             editor.requestLayout();
         });
         dialog.show();
