@@ -8,7 +8,7 @@ on:
       - "tests/touch_layout_test.cpp"
       - ".github/workflows/touch-layout.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "runtime/src/touch_layout.*"
       - "runtime/src/platform.h"
