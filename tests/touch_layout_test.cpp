@@ -52,6 +52,8 @@ int main() {
     EXPECT(touch_hit(0.787f, 0.68f, aspect) == kY);
     EXPECT(touch_hit(0.953f, 0.68f, aspect) == kA);
     EXPECT(touch_hit(0.87f, 0.86f, aspect) == kB);
+    EXPECT(touch_hit(0.835f, 0.3f, aspect) == kZL);  // ZL is a separate input from ZR.
+    EXPECT(kLabZL == 7 + 16 * 5 && kLabZR == 7 + 16 * 6);
     // The stick's region (centre 0.15, 0.72, the thumb's travel all round) hits no button.
     for (float a = 0; a < 6.3f; a += 0.1f)
         for (float r = 0; r <= 0.2f; r += 0.02f) {
