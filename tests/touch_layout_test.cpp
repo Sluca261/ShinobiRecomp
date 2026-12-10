@@ -50,6 +50,20 @@ int main() {
     EXPECT(!touch_parse_layout("0.5,0.5,0.05,256,0,87;0.6,0.5,0.05,256,0,87",
                                persisted, 4, persisted_count));
     EXPECT(!touch_parse_layout("0.5,0.5,0.01,256,0,87", persisted, 4, persisted_count));
+    TouchButton full_layout[10]{};
+    size_t full_count = 0;
+    EXPECT(touch_parse_layout(
+        "0.905,0.74,0.105,8,1,4,0.20;0.775,0.86,0.09,2,3,2,0.20;"
+        "0.775,0.60,0.08,1,4,1,0.20;0.905,0.47,0.075,4,2,3,0.20;"
+        "0.955,0.35,0.05,256,0,87,0.20;0.955,0.25,0.05,512,0,103,0.20;"
+        "0.955,0.07,0.045,128,5,6,0.20;0.045,0.07,0.045,64,0,5,0.20;"
+        "0.545,0.07,0.04,1024,0,8,0.20;0.455,0.07,0.04,2048,0,9,0.20",
+        full_layout, 10, full_count));
+    EXPECT(full_count == 10);
+    EXPECT(full_layout[0].button == kY && full_layout[0].label == kLabY);
+    EXPECT(full_layout[4].button == kZL && full_layout[4].label == kLabZL);
+    EXPECT(full_layout[5].button == kZR && full_layout[5].label == kLabZR);
+    EXPECT(full_layout[9].button == kMinus && full_layout[9].label == kLabMinus);
     const bool wonder = std::strcmp(TOUCH_TEST_GAME, "wonder") == 0;
     size_t n = 0;
     const TouchButton* defaults = touch_buttons(n);
