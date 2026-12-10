@@ -16,9 +16,12 @@ touch_layout=x,y,r,button,word,label,alpha;x,y,r,button,word,label,alpha;...
 - `r`: circle radius as a fraction of screen height (0.025–0.18).
 - `button`: Nintendo Switch button bit (decimal or `0x` hexadecimal).
 - `word`: reserved action metadata (0–255); not interpreted by the runtime yet.
-- `label`: glyph code (0–255); the visible glyph is independent of the button bit.\n- `alpha`: idle opacity (0.05–0.34). Pressed buttons brighten automatically. Six-field entries remain valid and default to 0.20.
+- `label`: glyph code (0–255); the visible glyph is independent of the button bit.
+- `alpha`: idle opacity (0.05–0.34). Pressed buttons brighten automatically. Six-field entries remain valid and default to 0.20.
 
-The launcher now exposes **Editar controles**: drag a button in the preview, select it to change its size and idle transparency, restore the defaults, or save. Saving writes the seven-field value into the selected game folder's `config.txt`.\n\nThe parser accepts at most 32 controls, rejects duplicate button bits, invalid
+The launcher now exposes **Editar controles**: drag a button in the preview, select it to change its size and idle transparency, restore the defaults, or save. Saving writes the seven-field value into the selected game folder's `config.txt`.
+
+The parser accepts at most 32 controls, rejects duplicate button bits, invalid
 coordinates/radii, missing fields and malformed values. If the complete value
 is invalid, the runtime ignores it and uses the built-in Shinobi layout.
 
