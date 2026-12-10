@@ -95,7 +95,7 @@ bool touch_parse_layout(const char* text, TouchButton* out, size_t capacity, siz
         if (end == p || (word > 255) || label > 255 || button == 0) return false;
         p = end;
         if (*p == ';') ++p;
-        else if (*p != '\\0') return false;
+        else if (*p != '\0') return false;
         if (b.x < 0.02f || b.x > 0.98f || b.y < 0.02f || b.y > 0.98f || b.r < 0.025f || b.r > 0.18f) return false;
         for (size_t i = 0; i < count; ++i) if (out[i].button == button) return false;
         b.button = button;
@@ -116,6 +116,7 @@ void touch_set_java_draws(bool on) { g_java_draws = on; }
 bool touch_java_draws() { return g_java_draws; }
 
 const TouchButton* touch_buttons(size_t& count) {
+    load_config_layout();
     if (size_t n = g_custom_count) {
         count = n;
         return g_custom;
