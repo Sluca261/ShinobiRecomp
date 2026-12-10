@@ -13,7 +13,7 @@ struct TouchButton {
     uint64_t button;
     uint8_t word = 0;   // what the button does (shinobi: 1 weak, 2 strong, 3 jump, 4 kunai, 5 roll), 0 none; not drawn
     uint8_t label = 0;  // what the button shows: up to two characters, c1 + 16 * c2
-    float alpha = 0.20f;  // idle overlay opacity (0..0.9); pressed buttons are brightened
+    float alpha = 0.20f;  // idle overlay opacity (0.05..0.34); pressed buttons are brightened
 };
 constexpr uint8_t kLabA = 1, kLabB = 2, kLabX = 3, kLabY = 4, kLabL = 5, kLabR = 6, kLabZR = 7 + 16 * 6,
                   kLabZL = 7 + 16 * 5, kLabPlus = 8, kLabMinus = 9;
