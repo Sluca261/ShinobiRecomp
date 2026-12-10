@@ -14,6 +14,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <cstdlib>
+#include <string>
 
 #include <nx/game.h>
 
@@ -43,7 +45,67 @@ TouchButton g_custom[kCustomMax];
 std::atomic<size_t> g_custom_count{0};
 std::atomic<bool> g_java_draws{false};
 
+bool g_config_checked = false;
+
+bool parse_number(const char*& p, char delimiter, float& value) {
+    char* end = nullptr;
+    value = std::strtof(p, &end);
+    if (end == p || !std::isfinite(value)) return false;
+    p = end;
+    if (*p != delimiter) return false;
+    ++p;
+    return true;
+}
+
+bool parse_integer(const char*& p, char delimiter, uint64_t& value) {
+    char* end = nullptr;
+    value = std::strtoull(p, &end, 0);
+    if (end == p) return false;
+    p = end;
+    if (*p != delimiter) return false;
+    ++p;
+    return true;
+}
+
+void load_config_layout() {
+#if defined(__ANDROID__)
+    if (g_config_checked) return;
+    g_config_checked = true;
+    const std::string raw = setting("touch_layout");
+    if (raw.empty()) return;
+    TouchButton parsed[kCustomMax]{};
+    size_t count = 0;
+    if (touch_parse_layout(raw.c_str(), parsed, kCustomMax, count) && count) touch_set_layout(parsed, count);
+#endif
+}
+
 }  // namespace
+
+bool touch_parse_layout(const char* text, TouchButton* out, size_t capacity, size_t& count) {
+    count = 0;
+    if (!text || !*text || !out || !capacity) return false;
+    const char* p = text;
+    while (*p) {
+        if (count >= capacity) return false;
+        TouchButton b{};
+        uint64_t button = 0, word = 0, label = 0;
+        if (!parse_number(p, ',', b.x) || !parse_number(p, ',', b.y) || !parse_number(p, ',', b.r) ||
+            !parse_integer(p, ',', button) || !parse_integer(p, ',', word)) return false;
+        char* end = nullptr;
+        label = std::strtoull(p, &end, 0);
+        if (end == p || (word > 255) || label > 255 || button == 0) return false;
+        p = end;
+        if (*p == ';') ++p;
+        else if (*p != '\\0') return false;
+        if (b.x < 0.02f || b.x > 0.98f || b.y < 0.02f || b.y > 0.98f || b.r < 0.025f || b.r > 0.18f) return false;
+        for (size_t i = 0; i < count; ++i) if (out[i].button == button) return false;
+        b.button = button;
+        b.word = static_cast<uint8_t>(word);
+        b.label = static_cast<uint8_t>(label);
+        out[count++] = b;
+    }
+    return count > 0;
+}
 
 void touch_set_layout(const TouchButton* buttons, size_t count) {
     count = count < kCustomMax ? count : kCustomMax;
