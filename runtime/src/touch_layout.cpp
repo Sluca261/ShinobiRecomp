@@ -93,11 +93,20 @@ bool touch_parse_layout(const char* text, TouchButton* out, size_t capacity, siz
             !parse_integer(p, ',', button) || !parse_integer(p, ',', word)) return false;
         char* end = nullptr;
         label = std::strtoull(p, &end, 0);
-        if (end == p || (word > 255) || label > 255 || button == 0) return false;
+        if (end == p || word > 255 || label > 255 || button == 0) return false;
         p = end;
+        b.alpha = 0.20f;  // default for older six-field values
+        if (*p == ',') {
+            ++p;
+            char* alpha_end = nullptr;
+            b.alpha = std::strtof(p, &alpha_end);
+            if (alpha_end == p || !std::isfinite(b.alpha)) return false;
+            p = alpha_end;
+        }
         if (*p == ';') ++p;
         else if (*p != '\0') return false;
-        if (b.x < 0.02f || b.x > 0.98f || b.y < 0.02f || b.y > 0.98f || b.r < 0.025f || b.r > 0.18f) return false;
+        if (b.x < 0.02f || b.x > 0.98f || b.y < 0.02f || b.y > 0.98f ||
+            b.r < 0.025f || b.r > 0.18f || b.alpha < 0.05f || b.alpha > 0.90f) return false;
         for (size_t i = 0; i < count; ++i) if (out[i].button == button) return false;
         b.button = button;
         b.word = static_cast<uint8_t>(word);
