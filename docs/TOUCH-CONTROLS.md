@@ -14,10 +14,10 @@ touch_layout=x,y,r,button,word,label,alpha;x,y,r,button,word,label,alpha;...
 
 - `x`, `y`: centre, normalized to the landscape screen (0.0–1.0).
 - `r`: circle radius as a fraction of screen height (0.025–0.18).
-- `button`: Nintendo Switch button bit (decimal or `0x` hexadecimal).
+- `button`: Nintendo Switch button bit (decimal or `0x` hexadecimal).\n- `word`: reserved action metadata (0–255); not interpreted by the runtime yet.
 - `word`: reserved action metadata (0–255); not interpreted by the runtime yet.
 - `label`: glyph code (0–255); the visible glyph is independent of the button bit.
-- `alpha`: idle opacity (0.05–0.34). Pressed buttons brighten automatically. Six-field entries remain valid and default to 0.20.
+- `alpha`: idle opacity (0.05–0.34). Pressed buttons brighten automatically. Six-field entries remain valid and default to 0.20. Numeric fields are parsed as decimal unless explicitly prefixed with `0x`.
 
 The launcher now exposes **Editar controles**: drag a button in the preview, select it to change its size and idle transparency, restore the defaults, or save. Saving writes the seven-field value into the selected game folder's `config.txt`.
 
