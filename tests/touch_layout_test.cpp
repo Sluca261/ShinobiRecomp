@@ -35,6 +35,16 @@ const TouchButton kCastlevania[] = {
 }  // namespace
 
 int main() {
+    TouchButton persisted[4]{};
+    size_t persisted_count = 0;
+    EXPECT(touch_parse_layout("0.955,0.35,0.05,256,0,87;0.955,0.25,0.05,512,0,103",
+                              persisted, 4, persisted_count));
+    EXPECT(persisted_count == 2);
+    EXPECT(persisted[0].button == kZL && persisted[0].label == kLabZL);
+    EXPECT(persisted[1].button == kZR && persisted[1].label == kLabZR);
+    EXPECT(!touch_parse_layout("0.5,0.5,0.05,256,0,87;0.6,0.5,0.05,256,0,87",
+                               persisted, 4, persisted_count));
+    EXPECT(!touch_parse_layout("0.5,0.5,0.01,256,0,87", persisted, 4, persisted_count));
     const bool wonder = std::strcmp(TOUCH_TEST_GAME, "wonder") == 0;
     size_t n = 0;
     const TouchButton* defaults = touch_buttons(n);
