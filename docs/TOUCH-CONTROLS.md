@@ -2,8 +2,7 @@
 
 The runtime uses the Shinobi default layout when `touch_layout` is absent from
 `config.txt`. The layout can also be overridden by a validated serialized
-value in that file. This is the persistence format used by the upcoming
-launcher editor; it is not yet a user-facing editor.
+value in that file. The launcher includes a visual editor for this layout.
 
 ## Format
 
