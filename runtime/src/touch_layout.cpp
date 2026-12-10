@@ -28,12 +28,14 @@ const TouchButton kWonder[] = {
     {0.045f, 0.07f, 0.045f, kL},     {0.545f, 0.07f, 0.040f, kPlus}, {0.455f, 0.07f, 0.040f, kMinus},
 };
 
-// Shinobi: Art of Vengeance: Y (weak attack, the big one) and B (jump) at the bottom right, X (strong attack) and A (kunai) around
-// them; ZR, R (roll), L, + and - along the top. (The word column is no longer drawn: the buttons show their letter only.)
+// Shinobi: Y (weak attack) and B (jump) at the bottom right, X (strong attack) and A (kunai) around
+// them. ZL and ZR are independent shoulder buttons; L/R and +/- remain available at the top.
 const TouchButton kShinobi[] = {
-    {0.905f, 0.74f, 0.105f, kY, 1, kLabY},     {0.775f, 0.86f, 0.090f, kB, 3, kLabB},    {0.775f, 0.60f, 0.080f, kA, 4, kLabA},
-    {0.905f, 0.47f, 0.075f, kX, 2, kLabX},     {0.955f, 0.25f, 0.055f, kZR, 0, kLabZR},  {0.955f, 0.07f, 0.045f, kR, 5, kLabR},
-    {0.045f, 0.07f, 0.045f, kL, 0, kLabL},     {0.545f, 0.07f, 0.040f, kPlus, 0, kLabPlus}, {0.455f, 0.07f, 0.040f, kMinus, 0, kLabMinus},
+    {0.905f, 0.74f, 0.105f, kY, 1, kLabY},     {0.775f, 0.86f, 0.090f, kB, 3, kLabB},
+    {0.775f, 0.60f, 0.080f, kA, 4, kLabA},    {0.905f, 0.47f, 0.075f, kX, 2, kLabX},
+    {0.955f, 0.35f, 0.050f, kZL, 0, kLabZL},  {0.955f, 0.25f, 0.050f, kZR, 0, kLabZR},
+    {0.955f, 0.07f, 0.045f, kR, 5, kLabR},    {0.045f, 0.07f, 0.045f, kL, 0, kLabL},
+    {0.545f, 0.07f, 0.040f, kPlus, 0, kLabPlus}, {0.455f, 0.07f, 0.040f, kMinus, 0, kLabMinus},
 };
 
 constexpr size_t kCustomMax = 32;
