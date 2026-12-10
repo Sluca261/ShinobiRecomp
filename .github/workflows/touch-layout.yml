@@ -1,0 +1,36 @@
+name: Touch layout tests
+
+on:
+  pull_request:
+    paths:
+      - "runtime/src/touch_layout.*"
+      - "runtime/src/platform.h"
+      - "tests/touch_layout_test.cpp"
+      - ".github/workflows/touch-layout.yml"
+  push:
+    branches: [main]
+    paths:
+      - "runtime/src/touch_layout.*"
+      - "runtime/src/platform.h"
+      - "tests/touch_layout_test.cpp"
+      - ".github/workflows/touch-layout.yml"
+
+jobs:
+  native-touch-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install C++ compiler
+        run: sudo apt-get update && sudo apt-get install -y g++
+      - name: Test Shinobi layout and saved configuration
+        run: |
+          g++ -std=c++20 -Iruntime/include -Iruntime/src -DTOUCH_TEST_GAME='"shinobi"' \
+            tests/touch_layout_test.cpp runtime/src/touch_layout.cpp -o /tmp/touch-shinobi
+          /tmp/touch-shinobi
+      - name: Test Wonder and Castlevania regressions
+        run: |
+          for game in wonder castlevania-full; do
+            g++ -std=c++20 -Iruntime/include -Iruntime/src -DTOUCH_TEST_GAME="\"$game\"" \
+              tests/touch_layout_test.cpp runtime/src/touch_layout.cpp -o "/tmp/touch-$game"
+            "/tmp/touch-$game"
+          done
