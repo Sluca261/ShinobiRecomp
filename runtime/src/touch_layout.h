@@ -29,6 +29,8 @@ uint64_t touch_stick_full_tilt();
 // sizes) replaces the game's fixed one. kTouchMenu: the launcher's menu button, reported to Java, never to the game.
 constexpr uint64_t kTouchMenu = 1ull << 24;
 void touch_set_layout(const TouchButton* buttons, size_t count);
+// Parse a persisted layout: x,y,r,button,word,label;... (button accepts decimal or 0x hex).
+bool touch_parse_layout(const char* text, TouchButton* out, size_t capacity, size_t& count);
 // The Java overlay draws the controls (nativeSetJavaControls): the present pass then draws none.
 void touch_set_java_draws(bool on);
 bool touch_java_draws();
