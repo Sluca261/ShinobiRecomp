@@ -14,7 +14,6 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
-#include <cstdlib>
 #include <string>
 
 #include <nx/game.h>
@@ -45,7 +44,7 @@ TouchButton g_custom[kCustomMax];
 std::atomic<size_t> g_custom_count{0};
 std::atomic<bool> g_java_draws{false};
 
-bool g_config_checked = false;
+std::once_flag g_config_once;
 
 bool parse_number(const char*& p, char delimiter, float& value) {
     char* end = nullptr;
@@ -69,13 +68,13 @@ bool parse_integer(const char*& p, char delimiter, uint64_t& value) {
 
 void load_config_layout() {
 #if defined(__ANDROID__)
-    if (g_config_checked) return;
-    g_config_checked = true;
-    const std::string raw = setting("touch_layout");
-    if (raw.empty()) return;
-    TouchButton parsed[kCustomMax]{};
-    size_t count = 0;
-    if (touch_parse_layout(raw.c_str(), parsed, kCustomMax, count) && count) touch_set_layout(parsed, count);
+    std::call_once(g_config_once, [] {
+        const std::string raw = setting("touch_layout");
+        if (raw.empty()) return;
+        TouchButton parsed[kCustomMax]{};
+        size_t count = 0;
+        if (touch_parse_layout(raw.c_str(), parsed, kCustomMax, count) && count) touch_set_layout(parsed, count);
+    });
 #endif
 }
 
