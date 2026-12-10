@@ -6,6 +6,7 @@
     <string name="home_subtitle">Vulkan nativo · Android</string>
     <string name="menu_play">Jogar</string>
     <string name="menu_options">Opções</string>
+    <string name="menu_touch_controls">Editar controles</string>
     <string name="menu_files">Arquivos do jogo</string>
     <string name="menu_quit">Sair</string>
     <string name="version">Versão %1$s</string>
