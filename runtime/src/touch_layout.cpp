@@ -106,7 +106,7 @@ bool touch_parse_layout(const char* text, TouchButton* out, size_t capacity, siz
         if (*p == ';') ++p;
         else if (*p != '\0') return false;
         if (b.x < 0.02f || b.x > 0.98f || b.y < 0.02f || b.y > 0.98f ||
-            b.r < 0.025f || b.r > 0.18f || b.alpha < 0.05f || b.alpha > 0.90f) return false;
+            b.r < 0.025f || b.r > 0.18f || b.alpha < 0.05f || b.alpha > 0.34f) return false;
         for (size_t i = 0; i < count; ++i) if (out[i].button == button) return false;
         b.button = button;
         b.word = static_cast<uint8_t>(word);
@@ -165,7 +165,7 @@ size_t touch_overlay(OverlayShape* out, size_t max) {
     if (!demo) return 0;
     size_t n = 0, k = 0;
     const TouchButton* b = touch_buttons(n);
-    for (; k < n && k < max; k++) out[k] = {b[k].x, b[k].y, b[k].r, 0.22f + 2.f * b[k].label};
+    for (; k < n && k < max; k++) out[k] = {b[k].x, b[k].y, b[k].r, b[k].alpha + 2.f * b[k].label};
     if (k < max) out[k++] = {0.15f, 0.72f, 0.12f, 0.10f};  // where the stick usually goes
     return k;
 }
